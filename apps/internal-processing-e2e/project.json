@@ -1,0 +1,9 @@
+{
+  "name": "internal-processing-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/internal-processing-e2e/src",
+  "implicitDependencies": ["internal-processing"],
+  "// targets": "to see all targets run: nx show project internal-processing-e2e --web",
+  "targets": {}
+}

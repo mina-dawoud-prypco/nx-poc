@@ -1,9 +1,9 @@
 name: Build & Deploy · homebuyer
 
-# Mirrors the pattern in Prypco/frontend-template/.github/workflows/build-and-deploy.yaml,
-# adapted for one of two apps in this NX monorepo. Path filters keep this
-# workflow scoped to changes that affect homebuyer only — internal-processing
-# changes do NOT trigger it.
+# Follows the frontend-template pattern:
+#   *-build-code → *-deploy-code → *-cache-purge (three sequential jobs per environment).
+# Path filters keep this workflow scoped to changes that affect homebuyer only —
+# internal-processing changes do NOT trigger it.
 #
 # Per-environment Azure resources still need to be filled in
 # (`<change-me-…>` placeholders) — values come from DevOps.
@@ -29,6 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ── dev ──────────────────────────────────────────────────────────────────
   dev-build-code:
     if: github.ref == 'refs/heads/dev'
     uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
@@ -36,14 +37,28 @@ jobs:
       app_name: homebuyer
       buildCommand: pnpm exec nx build homebuyer --configuration=production
       buildOutput: dist/apps/homebuyer/browser
-      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  dev-deploy-code:
+    needs: dev-build-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/deploy-static-website-and-cleanup.yaml@v0.1.12
+    with:
+      app_name: homebuyer
       storageAccountName: <change-me-dev-storage>
+      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  dev-cache-purge:
+    needs: dev-deploy-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/purge-frontdoor.yaml@v0.1.12
+    with:
       frontdoorName: <change-me-dev-frontdoor>
       frontdoorRG: <change-me-dev-frontdoor-rg>
       endpointName: <change-me-dev-endpoint>
       domainName: <change-me-dev-domain>
     secrets: inherit
 
+  # ── staging ───────────────────────────────────────────────────────────────
   staging-build-code:
     if: github.ref == 'refs/heads/staging'
     uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
@@ -51,14 +66,28 @@ jobs:
       app_name: homebuyer
       buildCommand: pnpm exec nx build homebuyer --configuration=production
       buildOutput: dist/apps/homebuyer/browser
-      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  staging-deploy-code:
+    needs: staging-build-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/deploy-static-website-and-cleanup.yaml@v0.1.12
+    with:
+      app_name: homebuyer
       storageAccountName: <change-me-staging-storage>
+      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  staging-cache-purge:
+    needs: staging-deploy-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/purge-frontdoor.yaml@v0.1.12
+    with:
       frontdoorName: <change-me-staging-frontdoor>
       frontdoorRG: <change-me-staging-frontdoor-rg>
       endpointName: <change-me-staging-endpoint>
       domainName: <change-me-staging-domain>
     secrets: inherit
 
+  # ── production ────────────────────────────────────────────────────────────
   production-build-code:
     if: github.ref == 'refs/heads/main'
     uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
@@ -66,8 +95,21 @@ jobs:
       app_name: homebuyer
       buildCommand: pnpm exec nx build homebuyer --configuration=production
       buildOutput: dist/apps/homebuyer/browser
-      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  production-deploy-code:
+    needs: production-build-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/deploy-static-website-and-cleanup.yaml@v0.1.12
+    with:
+      app_name: homebuyer
       storageAccountName: <change-me-prod-storage>
+      sourcePath: dist/apps/homebuyer/browser
+    secrets: inherit
+
+  production-cache-purge:
+    needs: production-deploy-code
+    uses: Prypco/GithubActionsTemplates/.github/workflows/purge-frontdoor.yaml@v0.1.12
+    with:
       frontdoorName: <change-me-prod-frontdoor>
       frontdoorRG: <change-me-prod-frontdoor-rg>
       endpointName: <change-me-prod-endpoint>

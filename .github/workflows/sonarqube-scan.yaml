@@ -51,7 +51,7 @@ jobs:
         run: pnpm exec nx affected -t test --parallel=3 --configuration=ci
 
       - name: SonarQube scan
-        uses: SonarSource/sonarqube-scan-action@v2
+        uses: SonarSource/sonarqube-scan-action@v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

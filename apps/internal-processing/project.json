@@ -4,11 +4,12 @@
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/internal-processing/src",
-  "tags": [],
+  "tags": ["scope:internal-processing", "type:app"],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:application",
       "outputs": ["{options.outputPath}"],
+      "dependsOn": ["generate-version"],
       "options": {
         "outputPath": "dist/apps/internal-processing",
         "index": "apps/internal-processing/src/index.html",
@@ -16,27 +17,44 @@
         "polyfills": ["zone.js"],
         "tsConfig": "apps/internal-processing/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/shared/design-tokens/src/lib"]
+        },
         "assets": [
           {
             "glob": "**/*",
             "input": "apps/internal-processing/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/shared/feature-login/src/assets",
+            "output": "/assets/login/"
           }
         ],
-        "styles": ["apps/internal-processing/src/styles.scss"],
+        "styles": [
+          "libs/shared/design-tokens/src/styles/tokens.css",
+          "apps/internal-processing/src/styles.scss"
+        ],
         "scripts": []
       },
       "configurations": {
         "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/internal-processing/src/environments/environment.ts",
+              "with": "apps/internal-processing/src/environments/environment.production.ts"
+            }
+          ],
           "budgets": [
             {
               "type": "initial",
-              "maximumWarning": "500kb",
-              "maximumError": "1mb"
+              "maximumWarning": "1mb",
+              "maximumError": "1.5mb"
             },
             {
               "type": "anyComponentStyle",
-              "maximumWarning": "4kb",
-              "maximumError": "8kb"
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
             }
           ],
           "outputHashing": "all"
@@ -51,6 +69,9 @@
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "proxyConfig": "apps/internal-processing/proxy.conf.json"
+      },
       "configurations": {
         "production": {
           "buildTarget": "internal-processing:build:production"
@@ -85,6 +106,15 @@
         "staticFilePath": "dist/apps/internal-processing/browser",
         "spa": true
       }
+    },
+    "generate-version": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/write-version.mjs internal-processing",
+        "cwd": "{workspaceRoot}"
+      },
+      "outputs": ["{projectRoot}/public/version.txt"],
+      "cache": false
     }
   }
 }

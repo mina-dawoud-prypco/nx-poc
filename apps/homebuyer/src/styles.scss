@@ -1,0 +1,7 @@
+@use 'index' as tokens;
+@use 'base';
+
+// Tailwind layers — JIT compiled, only utilities the app actually uses are emitted.
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

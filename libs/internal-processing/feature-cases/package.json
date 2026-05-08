@@ -1,0 +1,15 @@
+{
+  "name": "@prypco/internal-processing-feature-cases",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@angular/common": "~19.2.0",
+    "@angular/core": "~19.2.0",
+    "@angular/forms": "~19.2.0",
+    "@angular/router": "~19.2.0",
+    "tslib": "^2.3.0",
+    "@prypco/internal-processing-domain": "workspace:*",
+    "@prypco/internal-processing-widgets": "workspace:*",
+    "@prypco/shared-util": "workspace:*"
+  }
+}

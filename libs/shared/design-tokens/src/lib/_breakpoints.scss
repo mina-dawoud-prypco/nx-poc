@@ -1,0 +1,51 @@
+// Responsive breakpoint helpers. Usage:
+//   @use 'index' as tokens;
+//   .my-class { @include tokens.up('md') { padding: tokens.$space-6; } }
+//
+// Ported from PrypcoBrokerHub/src/app/styles/_breakpoints.scss to keep the
+// breakpoint scale identical across Prypco apps.
+@use 'sass:map';
+
+$breakpoints: (
+  'xs': 360px,
+  'sm': 480px,
+  'md': 768px,
+  'xmd': 968px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+) !default;
+
+@mixin up($name) {
+  $value: map.get($breakpoints, $name);
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn 'Unknown breakpoint: #{$name}';
+  }
+}
+
+@mixin down($name) {
+  $value: map.get($breakpoints, $name);
+  @if $value {
+    @media (max-width: ($value - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @warn 'Unknown breakpoint: #{$name}';
+  }
+}
+
+@mixin between($lower, $upper) {
+  $min: map.get($breakpoints, $lower);
+  $max: map.get($breakpoints, $upper);
+  @if $min and $max {
+    @media (min-width: $min) and (max-width: ($max - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @warn 'Unknown breakpoint(s): #{$lower}, #{$upper}';
+  }
+}

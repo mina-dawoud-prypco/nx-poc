@@ -1,0 +1,10 @@
+{
+  "name": "@prypco/internal-processing-widgets",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@angular/core": "~19.2.0",
+    "tslib": "^2.3.0",
+    "@prypco/internal-processing-domain": "workspace:*"
+  }
+}

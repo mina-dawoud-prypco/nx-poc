@@ -1,0 +1,79 @@
+name: Build & Deploy · internal-processing
+
+# Mirrors the pattern in Prypco/frontend-template/.github/workflows/build-and-deploy.yaml,
+# adapted for one of two apps in this NX monorepo. Path filters keep this
+# workflow scoped to changes that affect internal-processing only — homebuyer
+# changes do NOT trigger it.
+#
+# Inputs follow the placeholder names documented in frontend-template's
+# README. If the reusable workflow uses different input names, the first run
+# will surface a clear "unknown input" error — adjust here and re-run.
+#
+# Per-environment Azure resources still need to be filled in
+# (`<change-me-…>` placeholders) — values come from DevOps.
+
+on:
+  push:
+    branches: [dev, staging, main]
+    paths:
+      - 'apps/internal-processing/**'
+      - 'libs/shared/**'
+      - 'libs/internal-processing/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'tools/write-version.mjs'
+      - '.github/workflows/build-and-deploy-internal-processing.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-internal-processing-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dev-build-code:
+    if: github.ref == 'refs/heads/dev'
+    uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
+    with:
+      app_name: internal-processing
+      buildCommand: pnpm exec nx build internal-processing --configuration=production
+      buildOutput: dist/apps/internal-processing/browser
+      sourcePath: dist/apps/internal-processing/browser
+      storageAccountName: <change-me-dev-storage>
+      frontdoorName: <change-me-dev-frontdoor>
+      frontdoorRG: <change-me-dev-frontdoor-rg>
+      endpointName: <change-me-dev-endpoint>
+      domainName: <change-me-dev-domain>
+    secrets: inherit
+
+  staging-build-code:
+    if: github.ref == 'refs/heads/staging'
+    uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
+    with:
+      app_name: internal-processing
+      buildCommand: pnpm exec nx build internal-processing --configuration=production
+      buildOutput: dist/apps/internal-processing/browser
+      sourcePath: dist/apps/internal-processing/browser
+      storageAccountName: <change-me-staging-storage>
+      frontdoorName: <change-me-staging-frontdoor>
+      frontdoorRG: <change-me-staging-frontdoor-rg>
+      endpointName: <change-me-staging-endpoint>
+      domainName: <change-me-staging-domain>
+    secrets: inherit
+
+  production-build-code:
+    if: github.ref == 'refs/heads/main'
+    uses: Prypco/GithubActionsTemplates/.github/workflows/nodejs-build-nx-app.yaml@v0.1.12
+    with:
+      app_name: internal-processing
+      buildCommand: pnpm exec nx build internal-processing --configuration=production
+      buildOutput: dist/apps/internal-processing/browser
+      sourcePath: dist/apps/internal-processing/browser
+      storageAccountName: <change-me-prod-storage>
+      frontdoorName: <change-me-prod-frontdoor>
+      frontdoorRG: <change-me-prod-frontdoor-rg>
+      endpointName: <change-me-prod-endpoint>
+      domainName: <change-me-prod-domain>
+    secrets: inherit

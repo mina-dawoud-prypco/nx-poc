@@ -1,0 +1,5 @@
+packages:
+  - 'apps/internal-processing'
+  - 'apps/homebuyer'
+  - 'libs/shared/*'
+  - 'libs/internal-processing/*'

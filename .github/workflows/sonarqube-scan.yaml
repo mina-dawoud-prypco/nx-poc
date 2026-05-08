@@ -1,0 +1,57 @@
+name: SonarQube scan
+
+# Runs on every PR targeting a long-lived branch. Replaces the previous
+# ci.yml (which gated lint/test/build separately) — Sonar's scan picks up
+# the lint/test outputs as part of code-quality analysis.
+#
+# Cross-check against Prypco/frontend-template/.github/workflows/sonarqube-scan.yaml
+# during execution: if the team standardised this via a reusable workflow
+# (Prypco/GithubActionsTemplates), swap the steps below for that `uses:`
+# line.
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+
+concurrency:
+  group: sonar-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Lint · Test · Sonar (affected)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Sonar needs full git history for accurate blame.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm install --frozen-lockfile
+
+      - uses: nrwl/nx-set-shas@v4
+
+      - name: Lint affected
+        run: pnpm exec nx affected -t lint --parallel=3
+
+      - name: Test affected (with coverage)
+        run: pnpm exec nx affected -t test --parallel=3 --configuration=ci
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

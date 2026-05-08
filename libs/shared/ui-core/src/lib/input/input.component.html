@@ -1,0 +1,25 @@
+<div class="field" [class.field--error]="hasError()" [class.field--disabled]="isDisabled()">
+  <label class="field__wrap" [class.field__wrap--focused]="focused()">
+    @if (label()) {
+      <span class="field__label" [class.field__label--elevated]="labelElevated()">
+        {{ label() }}
+      </span>
+    }
+    <input
+      #inputEl
+      class="field__input"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [value]="modelValue()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.data-testid]="dataTestId() || null"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    />
+  </label>
+  @if (hasError()) {
+    <span class="field__error">{{ errorMessage() }}</span>
+  }
+</div>

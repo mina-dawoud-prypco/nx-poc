@@ -1,0 +1,15 @@
+<span
+  class="btn"
+  [class.btn--primary]="resolvedVariant() === 'primary'"
+  [class.btn--secondary]="resolvedVariant() === 'secondary'"
+  [class.btn--ghost]="resolvedVariant() === 'ghost'"
+  [class.btn--full]="fullWidth()"
+  [class.btn--disabled]="isDisabled()"
+  [class.btn--loading]="loading()">
+  @if (loading()) {
+    <span class="btn__spinner" aria-hidden="true"></span>
+    <span class="btn__label">{{ loadingText() || 'Loading…' }}</span>
+  } @else {
+    <span class="btn__label"><ng-content /></span>
+  }
+</span>

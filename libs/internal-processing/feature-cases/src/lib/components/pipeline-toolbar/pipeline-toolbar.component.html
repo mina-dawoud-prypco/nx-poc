@@ -1,0 +1,38 @@
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg class="search-icon" width="13" height="13" viewBox="0 0 14 14" fill="none">
+      <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2" />
+      <path d="M9.5 9.5L12 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+    </svg>
+    <input
+      class="input"
+      [(ngModel)]="search"
+      placeholder="Search client name…"
+    />
+  </div>
+
+  <select class="select" [(ngModel)]="bank">
+    <option value="">All Banks</option>
+    @for (b of cases.allBanks; track b) {
+      <option [value]="b">{{ b }}</option>
+    }
+  </select>
+
+  <select class="select" [(ngModel)]="status">
+    <option value="">All Statuses</option>
+    @for (s of cases.allStatuses; track s) {
+      <option [value]="s">{{ s }}</option>
+    }
+  </select>
+
+  <select class="select" [(ngModel)]="tag">
+    <option value="">All Tags</option>
+    @for (t of cases.allTags; track t) {
+      <option [value]="t">{{ t }}</option>
+    }
+  </select>
+
+  @if (cases.hasFilters()) {
+    <button class="btn-clear" (click)="cases.clearFilters()">Clear filters</button>
+  }
+</div>

@@ -1,0 +1,20 @@
+{
+  "name": "internal-processing-widgets",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/internal-processing/widgets/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:internal-processing", "type:ui"],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/internal-processing/widgets/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

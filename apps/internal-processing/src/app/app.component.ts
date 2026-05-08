@@ -1,13 +1,22 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcomeComponent } from './nx-welcome.component';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import {
+  VersionCheckService,
+  VersionUpdateOverlayComponent,
+} from '@prypco/shared-feature-version-check';
 
 @Component({
-  imports: [NxWelcomeComponent, RouterModule],
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+  standalone: true,
+  imports: [RouterOutlet, VersionUpdateOverlayComponent],
+  template: `
+    <router-outlet />
+    @if (versionCheck.updateAvailable()) {
+      <lib-version-update-overlay />
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
-  title = 'internal-processing';
+  protected readonly versionCheck = inject(VersionCheckService);
 }

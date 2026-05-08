@@ -1,0 +1,16 @@
+{
+  "name": "@prypco/shared-feature-login",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@angular/core": "~19.2.0",
+    "@angular/forms": "~19.2.0",
+    "@angular/router": "~19.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "@prypco/shared-auth-ory": "workspace:*",
+    "@prypco/shared-env": "workspace:*",
+    "@prypco/shared-ui-core": "workspace:*",
+    "@prypco/shared-util": "workspace:*"
+  }
+}

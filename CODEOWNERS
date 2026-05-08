@@ -1,0 +1,21 @@
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Default owner for everything in this repo. Replace `<change-me-team>` with
+# the GitHub team that owns the workspace (e.g. @Prypco/frontend).
+* @Prypco/<change-me-team>
+
+# Per-app overrides — uncomment + adjust when sub-teams own different apps.
+# /apps/internal-processing/  @Prypco/internal-processing-team
+# /apps/homebuyer/            @Prypco/homebuyer-team
+
+# Platform-owned shared libs.
+# /libs/shared/auth-ory/      @Prypco/platform-team
+# /libs/shared/datadog/       @Prypco/platform-team
+# /libs/shared/amplitude/     @Prypco/platform-team
+
+# Workspace plumbing — keep restrictive ownership so accidental tooling
+# changes get reviewed by the right people.
+# /.github/                   @Prypco/devops
+# /tools/                     @Prypco/devops
+# /pnpm-workspace.yaml        @Prypco/devops
+# /.npmrc                     @Prypco/devops

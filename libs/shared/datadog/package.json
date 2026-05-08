@@ -1,0 +1,12 @@
+{
+  "name": "@prypco/shared-datadog",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@angular/core": "~19.2.0",
+    "@datadog/browser-rum": "^6.24.1",
+    "@datadog/browser-logs": "^6.6.4",
+    "tslib": "^2.3.0",
+    "@prypco/shared-env": "workspace:*"
+  }
+}

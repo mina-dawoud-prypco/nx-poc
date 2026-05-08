@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+// 'index' and 'base' resolve via stylePreprocessorOptions.includePaths in project.json
+// (configured to libs/shared/design-tokens/src/lib).
+// tokens.css (CSS custom properties) is loaded via the `styles` array.
+@use 'index' as tokens;
+@use 'base';
+
+// PrimeNG iconography (internal-processing only).
+@import 'primeicons/primeicons.css';
+
+// Tailwind layers — JIT compiled, only utilities the app actually uses are emitted.
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

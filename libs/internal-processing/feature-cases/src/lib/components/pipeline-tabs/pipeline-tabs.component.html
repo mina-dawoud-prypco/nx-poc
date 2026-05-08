@@ -1,0 +1,12 @@
+<div class="tabs">
+  @for (t of tabs; track t) {
+    <button
+      class="tab"
+      [class.active]="cases.activeTab() === t"
+      (click)="cases.setTab(t)"
+    >
+      {{ t }}
+      <span class="tcount">{{ cases.tabCount(t) }}</span>
+    </button>
+  }
+</div>

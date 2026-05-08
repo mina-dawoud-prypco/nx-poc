@@ -1,0 +1,125 @@
+@let loading = isLoading();
+
+<div class="page-logo">
+  <span class="logo-mark" aria-hidden="true">P</span>
+  <span class="logo-text">{{ brandName() }}</span>
+</div>
+
+<div class="login-card">
+  <div class="login-content">
+    @switch (loginStep()) {
+      @case ('email') {
+        <div class="login-step">
+          <div class="login-step-title__wrapper">
+            <h2 class="step-title">Welcome back 👋</h2>
+            <p class="step-subtitle">Please enter your email to continue</p>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmitEmail()" class="login-form">
+            <prypco-input
+              formControlName="email"
+              label="Email"
+              type="email"
+              autocomplete="email"
+              [disabled]="loading"
+              [errorMessage]="emailErrorText"
+              dataTestId="login-email-input"
+            />
+
+            <button type="submit" class="continue-btn" data-testid="login-email-continue-btn">
+              <prypco-button
+                type="primary"
+                [disabled]="loginForm.invalid || loading"
+                [loading]="loading"
+                loadingText="Sending..."
+                [fullWidth]="true">
+                Continue
+              </prypco-button>
+            </button>
+          </form>
+        </div>
+      }
+
+      @case ('otp') {
+        <div class="login-step otp-step">
+          <h2 class="step-title">Verify account</h2>
+          <p class="step-subtitle">
+            Please enter the OTP code we've sent to
+            <br />
+            <span class="email-text">{{ loginForm.get('email')?.value | maskEmail }}</span>
+            <button
+              type="button"
+              class="change-email"
+              (click)="goBackToEmail()"
+              [disabled]="loading"
+              data-testid="login-otp-edit-email-btn">
+              Edit email
+            </button>
+          </p>
+
+          <div class="otp-section">
+            <lib-otp-input
+              #otpInput
+              [disabled]="loading"
+              [hasError]="showOtpError()"
+              [errorMessage]="otpErrorMessage()"
+              (otpComplete)="onOtpComplete($event)"
+              (otpChange)="onOtpChange($event)"
+              data-testid="login-otp-input"
+            />
+
+            <div class="timer-resend-row">
+              <div class="timer-wrapper">
+                @if (canResendOtp()) {
+                  <button
+                    type="button"
+                    class="resend-btn"
+                    (click)="resendOtp()"
+                    [disabled]="!canResendOtp() || loading"
+                    data-testid="login-otp-resend-btn">
+                    Resend OTP
+                  </button>
+                } @else {
+                  <lib-countdown-timer
+                    #timer
+                    [initialSeconds]="60"
+                    [autoStart]="true"
+                    (expired)="onTimerExpired()">
+                    Resend OTP in
+                  </lib-countdown-timer>
+                }
+              </div>
+
+              <p class="valid-text">OTP code is valid for 5 minutes</p>
+            </div>
+
+            @let isDisabled = otpCode().length !== 6 || loading || showOtpError();
+
+            <button
+              type="button"
+              (click)="onSubmitOtp()"
+              class="continue-btn"
+              data-testid="login-otp-continue-btn">
+              <prypco-button
+                type="primary"
+                [disabled]="isDisabled"
+                [loading]="loading"
+                loadingText="Verifying..."
+                [fullWidth]="true">
+                Continue
+              </prypco-button>
+            </button>
+          </div>
+        </div>
+      }
+
+      @case ('idle') {
+        <div class="loading-container">
+          <div class="spinner"></div>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="login-banner" [style.background-image]="'url(' + bannerUrl() + ')'"></div>
+</div>

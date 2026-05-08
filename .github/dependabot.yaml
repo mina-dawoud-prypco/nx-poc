@@ -1,0 +1,12 @@
+# Renovate handles npm deps for this repo (see /renovate.json). Dependabot
+# is kept narrow to GitHub Actions only so reusable-workflow refs stay
+# pinned to up-to-date majors without overlapping Renovate's npm domain.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - github-actions

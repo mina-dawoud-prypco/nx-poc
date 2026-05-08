@@ -1,0 +1,11 @@
+// Public SCSS surface. Apps consume via `@use 'index' as tokens;`
+// (resolvable because each app's project.json registers
+//  libs/shared/design-tokens/src/lib in stylePreprocessorOptions.includePaths).
+//
+// Note: `_base.scss` is intentionally NOT @forwarded — it has CSS side
+// effects, so apps include it explicitly (`@use 'base';`) once and only once.
+@forward 'colors';
+@forward 'typography';
+@forward 'spacing';
+@forward 'breakpoints';
+@forward 'mixins';

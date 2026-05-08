@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "matchPackagePatterns": [
+        "^@angular/",
+        "^@angular-devkit/",
+        "^@schematics/angular$",
+        "^angular-eslint$"
+      ],
+      "groupName": "Angular",
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "matchPackagePatterns": ["^@nx/", "^nx$"],
+      "groupName": "NX"
+    },
+    {
+      "matchPackagePatterns": ["^@ory/"],
+      "groupName": "Ory"
+    },
+    {
+      "matchPackagePatterns": ["^@datadog/"],
+      "groupName": "Datadog"
+    },
+    {
+      "matchPackagePatterns": ["^@amplitude/"],
+      "groupName": "Amplitude"
+    },
+    {
+      "matchPackagePatterns": ["^primeng$", "^primeicons$", "^@primeuix/"],
+      "groupName": "PrimeNG"
+    },
+    {
+      "matchPackagePatterns": ["^tailwindcss$", "^postcss$", "^autoprefixer$"],
+      "groupName": "Tailwind"
+    },
+    {
+      "matchPackagePatterns": ["^jest", "^ts-jest$", "^jest-"],
+      "groupName": "Jest"
+    },
+    {
+      "matchPackagePatterns": ["^@playwright/", "^playwright$"],
+      "groupName": "Playwright"
+    },
+    {
+      "matchPackagePatterns": ["^eslint", "^@typescript-eslint/", "^typescript-eslint$"],
+      "groupName": "ESLint"
+    }
+  ]
+}

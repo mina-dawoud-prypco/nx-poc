@@ -1,27 +1,36 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { AppEnvConfig, provideAppEnv } from '@prypco/shared-env';
 import { AppComponent } from './app.component';
-import { NxWelcomeComponent } from './nx-welcome.component';
-import { RouterModule } from '@angular/router';
+
+const testEnv: AppEnvConfig = {
+  production: false,
+  appName: 'internal-processing-test',
+  apiBaseUrls: [],
+  ory: { baseUrl: '/user/ory', apiBaseUrl: '/user/ory-api' },
+  auth: {
+    flowType: 'browser',
+    postLoginRedirect: '/',
+    loginRedirect: '/login',
+    publicPaths: [],
+    brandName: 'Internal Processing',
+  },
+  datadog: null,
+  amplitude: null,
+  versionCheck: null,
+};
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent, NxWelcomeComponent, RouterModule.forRoot([])],
+      imports: [AppComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideAppEnv(testEnv)],
     }).compileComponents();
   });
 
-  it('should render title', () => {
+  it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome internal-processing'
-    );
-  });
-
-  it(`should have as title 'internal-processing'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('internal-processing');
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

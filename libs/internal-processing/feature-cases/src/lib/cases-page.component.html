@@ -1,0 +1,15 @@
+<div class="page">
+  <div class="page-header">
+    <h1 class="page-title">Pipeline</h1>
+    <p class="page-sub">{{ cases.totalCases }} total cases across all stages</p>
+  </div>
+
+  <div class="card">
+    <lib-pipeline-tabs />
+    <lib-pipeline-toolbar />
+    @if (cases.someSelected()) {
+      <lib-bulk-action-bar />
+    }
+    <lib-cases-table />
+  </div>
+</div>

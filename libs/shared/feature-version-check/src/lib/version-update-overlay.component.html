@@ -1,0 +1,11 @@
+<div class="overlay" role="alertdialog" aria-labelledby="version-overlay-title">
+  <div class="overlay__card">
+    <h3 id="version-overlay-title" class="overlay__title">New version available</h3>
+    <p class="overlay__body">
+      A new version of the app has been deployed. Please reload to continue with the latest updates.
+    </p>
+    <button type="button" class="overlay__btn" (click)="handleReload()">
+      <prypco-button type="primary" [fullWidth]="true">Reload now</prypco-button>
+    </button>
+  </div>
+</div>

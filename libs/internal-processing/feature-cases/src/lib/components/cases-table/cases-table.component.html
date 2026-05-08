@@ -1,0 +1,81 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="th-cb">
+          <input
+            type="checkbox"
+            class="cb"
+            [checked]="cases.allSelected()"
+            [indeterminate]="cases.indeterminate()"
+            (change)="cases.toggleAll()"
+          />
+        </th>
+        <th>Client Name</th>
+        <th>Bank</th>
+        <th>Status</th>
+        <th>Tags</th>
+        <th>AI Assessment</th>
+        <th class="th-sort" (click)="cases.toggleSort()">
+          Last Interaction
+          <span class="sort-arrow">{{ cases.sortDir() === 'desc' ? '↓' : '↑' }}</span>
+        </th>
+        <th>Best Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (cases.filtered().length === 0) {
+        <tr>
+          <td colspan="8" class="empty">No cases match your filters</td>
+        </tr>
+      }
+      @for (row of cases.filtered(); track row.id) {
+        <tr [class.sel]="cases.selectedIds().has(row.id)">
+          <td class="td-cb">
+            <input
+              type="checkbox"
+              class="cb"
+              [checked]="cases.selectedIds().has(row.id)"
+              (change)="cases.toggleRow(row.id)"
+            />
+          </td>
+          <td class="td-name">{{ row.clientName }}</td>
+          <td class="td-bank">{{ row.bankName }}</td>
+          <td>
+            <lib-status-badge [status]="row.status" />
+          </td>
+          <td>
+            <div class="tags-wrap">
+              @for (tag of row.tags; track tag) {
+                <lib-tag-badge [tag]="tag" />
+              }
+            </div>
+          </td>
+          <td class="td-ai">
+            <span class="ai-text" [title]="row.ai">{{ row.ai }}</span>
+          </td>
+          <td class="td-date">{{ row.lastInteraction | relativeDate }}</td>
+          <td>
+            @if (row.action) {
+              <span class="action-badge">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1l3.5 4H7v3.5H3V5H1.5L5 1z" fill="currentColor" />
+                </svg>
+                {{ row.action }}
+              </span>
+            } @else {
+              <span class="no-action">—</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <span class="footer-count">Showing {{ cases.filtered().length }} of {{ cases.totalCases }} cases</span>
+  @if (cases.someSelected()) {
+    <span class="footer-sel">{{ cases.selectedIds().size }} selected</span>
+  }
+</div>

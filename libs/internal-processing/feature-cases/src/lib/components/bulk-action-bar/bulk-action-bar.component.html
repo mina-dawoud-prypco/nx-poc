@@ -1,0 +1,62 @@
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events,@angular-eslint/template/interactive-supports-focus -->
+<div class="bulk-bar" (click)="$event.stopPropagation()">
+  <span class="bulk-label">
+    {{ cases.selectedIds().size }} case{{ cases.selectedIds().size > 1 ? 's' : '' }} selected
+  </span>
+
+  <!-- Change Status dropdown -->
+  <div class="dd-wrap">
+    <button class="bulk-btn" (click)="cases.toggleDD($event, 'status')">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2" />
+        <path d="M6 3.5v2.5l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+      Change Status
+      <svg width="8" height="5" viewBox="0 0 8 5" fill="none">
+        <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </button>
+    @if (cases.openDD() === 'status') {
+      <div class="dd-menu">
+        @for (s of cases.allStatuses; track s) {
+          <button class="dd-item" (click)="cases.closeDD()">{{ s }}</button>
+        }
+      </div>
+    }
+  </div>
+
+  <button class="bulk-btn">
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+      <path
+        d="M6 1.5l1.35 2.73 3.01.44-2.18 2.12.51 3-2.69-1.42L3.31 9.8l.51-3L1.64 4.67l3.01-.44L6 1.5z"
+        stroke="currentColor"
+        stroke-width="1.1"
+        stroke-linejoin="round"
+      />
+    </svg>
+    Bookmark
+  </button>
+
+  <!-- Transfer dropdown -->
+  <div class="dd-wrap">
+    <button class="bulk-btn" (click)="cases.toggleDD($event, 'transfer')">
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Transfer
+      <svg width="8" height="5" viewBox="0 0 8 5" fill="none">
+        <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </button>
+    @if (cases.openDD() === 'transfer') {
+      <div class="dd-menu">
+        <button class="dd-item" (click)="cases.closeDD()">Assign to advisor</button>
+        <button class="dd-item" (click)="cases.closeDD()">Move to archive</button>
+        <div class="dd-sep"></div>
+        <button class="dd-item danger" (click)="cases.closeDD()">Remove from pipeline</button>
+      </div>
+    }
+  </div>
+
+  <button class="btn-clear" (click)="cases.clearSelection()">Deselect all</button>
+</div>

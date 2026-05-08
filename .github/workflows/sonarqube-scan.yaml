@@ -27,7 +27,7 @@ jobs:
           # Sonar needs full git history for accurate blame.
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v3
+      - uses: pnpm/action-setup@v6
         with:
           version: 9
           run_install: false
